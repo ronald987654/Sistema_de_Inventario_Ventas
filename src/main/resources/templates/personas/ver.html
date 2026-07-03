@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle del cliente</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<div class="app">
+
+    <div th:replace="~{layout/fragments :: sidebar('personas')}"></div>
+
+    <main class="main">
+
+        <div th:replace="~{layout/fragments :: topbar('Detalle del cliente')}"></div>
+
+        <section class="content">
+
+            <div class="hero">
+                <h2>Información del cliente</h2>
+                <p>Consulta los datos registrados del cliente seleccionado.</p>
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title" th:text="${persona.nombreCompleto}">
+                            Nombre del cliente
+                        </h2>
+                        <p style="margin: 6px 0 0; color: #64748b;">
+                            Detalle completo del cliente.
+                        </p>
+                    </div>
+
+                    <a th:href="@{/personas}" class="btn btn-secondary">
+                        ⬅ Volver
+                    </a>
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <div class="card-stat">
+                        <div class="icon">👤</div>
+                        <div class="label">Nombre completo</div>
+                        <div class="number"
+                             style="font-size: 22px;"
+                             th:text="${persona.nombreCompleto}">
+                            Cliente
+                        </div>
+                    </div>
+
+                    <div class="card-stat">
+                        <div class="icon">🪪</div>
+                        <div class="label">DNI</div>
+                        <div class="number"
+                             style="font-size: 22px;"
+                             th:text="${persona.dni != null && persona.dni != '' ? persona.dni : 'Sin DNI'}">
+                            DNI
+                        </div>
+                    </div>
+
+                    <div class="card-stat">
+                        <div class="icon">📞</div>
+                        <div class="label">Teléfono</div>
+                        <div class="number"
+                             style="font-size: 22px;"
+                             th:text="${persona.telefono != null && persona.telefono != '' ? persona.telefono : 'Sin teléfono'}">
+                            Teléfono
+                        </div>
+                    </div>
+
+                    <div class="card-stat">
+                        <div class="icon">📧</div>
+                        <div class="label">Correo</div>
+                        <div class="number"
+                             style="font-size: 18px;"
+                             th:text="${persona.correo != null && persona.correo != '' ? persona.correo : 'Sin correo'}">
+                            correo@ejemplo.com
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="actions">
+                    <a th:href="@{/personas/editar/{id}(id=${persona.id})}" class="btn btn-warning">
+                        ✏️ Editar cliente
+                    </a>
+
+                    <a th:href="@{/ventas/nueva}" class="btn btn-primary">
+                        🛒 Registrar venta
+                    </a>
+
+                    <a th:href="@{/personas/eliminar/{id}(id=${persona.id})}"
+                       class="btn btn-danger"
+                       onclick="return confirm('¿Seguro que deseas eliminar este cliente?');">
+                        🗑️ Eliminar cliente
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle de venta</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<div class="app">
+
+    <div th:replace="~{layout/fragments :: sidebar('ventas')}"></div>
+
+    <main class="main">
+        <div th:replace="~{layout/fragments :: topbar('Detalle de venta')}"></div>
+
+        <section class="content">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Venta N.º <span th:text="${venta.id}"></span></h2>
+                    <a th:href="@{/ventas}" class="btn btn-secondary">Volver</a>
+                </div>
+
+                <div class="form-grid">
+                    <div class="card-stat">
+                        <div class="label">Cliente</div>
+                        <div class="number" style="font-size: 24px;"
+                             th:text="${venta.persona != null ? venta.persona.nombreCompleto : 'Sin cliente'}">
+                        </div>
+                    </div>
+
+                    <div class="card-stat">
+                        <div class="label">Fecha</div>
+                        <div class="number" style="font-size: 24px;"
+                             th:text="${#temporals.format(venta.fecha, 'dd/MM/yyyy HH:mm')}">
+                        </div>
+                    </div>
+                </div>
+
+                <br>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Precio unitario</th>
+                            <th>Subtotal</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        <tr th:each="detalleVenta : ${venta.detalles}">
+                            <td th:text="${detalleVenta.producto.nombre}">Producto</td>
+                            <td th:text="${detalleVenta.cantidad}">1</td>
+                            <td>S/ <span th:text="${detalleVenta.precioUnitario}">0.00</span></td>
+                            <td>S/ <span th:text="${detalleVenta.subtotal}">0.00</span></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="boleta-total">
+                    Total: S/ <span th:text="${venta.total}">0.00</span>
+                </div>
+
+                <div class="actions">
+                    <a th:href="@{/ventas/boleta/{id}(id=${venta.id})}" class="btn btn-primary">🧾 Ver boleta</a>
+                    <a th:href="@{/ventas/nueva}" class="btn btn-success">➕ Nueva venta</a>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+</div>
+
+</body>
+</html>

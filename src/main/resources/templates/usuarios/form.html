@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Usuario</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<div class="app">
+
+    <div th:replace="~{layout/fragments :: sidebar('usuarios')}"></div>
+
+    <main class="main">
+
+        <div th:replace="~{layout/fragments :: topbar(${titulo})}"></div>
+
+        <section class="content">
+
+            <div class="hero">
+                <h2 th:text="${titulo}">Nuevo usuario</h2>
+                <p>Asigna un usuario, contraseña y rol de acceso.</p>
+            </div>
+
+            <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Datos del usuario</h2>
+                        <p style="margin: 6px 0 0; color: #64748b;">
+                            Usa ADMIN para acceso total o VENDEDOR para ventas y clientes.
+                        </p>
+                    </div>
+
+                    <a th:href="@{/usuarios}" class="btn btn-secondary">
+                        ⬅ Volver
+                    </a>
+                </div>
+
+                <form th:action="@{/usuarios/guardar}" th:object="${usuario}" method="post">
+
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="username">Usuario</label>
+                            <input type="text"
+                                   id="username"
+                                   th:field="*{username}"
+                                   placeholder="Ejemplo: vendedor1"
+                                   required>
+
+                            <div th:if="${#fields.hasErrors('username')}"
+                                 class="alert alert-danger"
+                                 th:errors="*{username}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Clave</label>
+                            <input type="password"
+                                   id="password"
+                                   th:field="*{password}"
+                                   placeholder="Ingrese una clave">
+
+                            <small style="color: #64748b;">
+                                Si estás editando y no quieres cambiar la clave, deja este campo vacío.
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rol">Rol</label>
+                            <select id="rol" th:field="*{rol}" required>
+                                <option value="">Seleccione un rol</option>
+                                <option value="ADMIN">ADMIN</option>
+                                <option value="VENDEDOR">VENDEDOR</option>
+                            </select>
+
+                            <div th:if="${#fields.hasErrors('rol')}"
+                                 class="alert alert-danger"
+                                 th:errors="*{rol}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="activo">Estado</label>
+                            <select id="activo" th:field="*{activo}">
+                                <option th:value="true">Activo</option>
+                                <option th:value="false">Inactivo</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="btn btn-success">
+                            💾 Guardar usuario
+                        </button>
+
+                        <a th:href="@{/usuarios}" class="btn btn-secondary">
+                            Cancelar
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

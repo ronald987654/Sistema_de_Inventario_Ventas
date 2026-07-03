@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reportes</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<div class="app">
+
+    <div th:replace="~{layout/fragments :: sidebar('reportes')}"></div>
+
+    <main class="main">
+
+        <div th:replace="~{layout/fragments :: topbar('Reportes')}"></div>
+
+        <section class="content">
+
+            <div class="hero">
+                <h2>Reportes del sistema</h2>
+                <p>Consulta el resumen de ventas y controla los productos con stock bajo.</p>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="card-stat">
+                    <div class="icon">💰</div>
+                    <div class="number">
+                        S/
+                        <span th:text="${totalVendido != null ? #numbers.formatDecimal(totalVendido, 1, 2) : '0.00'}">
+                            0.00
+                        </span>
+                    </div>
+                    <div class="label">Total vendido</div>
+                </div>
+
+                <div class="card-stat">
+                    <div class="icon">🛒</div>
+                    <div class="number" th:text="${cantidadVentas != null ? cantidadVentas : 0}">
+                        0
+                    </div>
+                    <div class="label">Cantidad de ventas</div>
+                </div>
+
+                <div class="card-stat">
+                    <div class="icon">📦</div>
+                    <div class="number" th:text="${productosStockBajo != null ? productosStockBajo.size() : 0}">
+                        0
+                    </div>
+                    <div class="label">Productos con stock bajo</div>
+                </div>
+
+                <a th:href="@{/ventas/nueva}" class="card-stat">
+                    <div class="icon">➕</div>
+                    <div class="number">Nueva</div>
+                    <div class="label">Registrar venta</div>
+                </a>
+
+            </div>
+
+            <br>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Productos con stock bajo</h2>
+                        <p style="margin: 6px 0 0; color: #64748b;">
+                            Revisa los productos que necesitan reposición.
+                        </p>
+                    </div>
+
+                    <a th:href="@{/productos}" class="btn btn-primary">
+                        📦 Ver productos
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Stock actual</th>
+                            <th>Precio</th>
+                            <th>Estado</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        <tr th:if="${productosStockBajo == null || #lists.isEmpty(productosStockBajo)}">
+                            <td colspan="4" style="text-align: center; padding: 28px;">
+                                No hay productos con stock bajo.
+                            </td>
+                        </tr>
+
+                        <tr th:each="producto : ${productosStockBajo}">
+                            <td>
+                                <strong th:text="${producto.nombre}">Producto</strong>
+                            </td>
+
+                            <td th:text="${producto.stock}">
+                                0
+                            </td>
+
+                            <td>
+                                S/
+                                <span th:text="${#numbers.formatDecimal(producto.precio, 1, 2)}">
+                                    0.00
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="badge badge-danger" th:if="${producto.stock <= 5}">
+                                    Stock crítico
+                                </span>
+
+                                <span class="badge badge-success" th:if="${producto.stock > 5}">
+                                    Stock bajo
+                                </span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

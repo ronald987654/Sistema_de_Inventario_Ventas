@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Cliente</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<div class="app">
+
+    <div th:replace="~{layout/fragments :: sidebar('personas')}"></div>
+
+    <main class="main">
+
+        <div th:replace="~{layout/fragments :: topbar(${titulo})}"></div>
+
+        <section class="content">
+
+            <div class="hero">
+                <h2 th:text="${titulo}">Nuevo cliente</h2>
+                <p>Completa la información del cliente para guardarlo en el sistema.</p>
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Datos del cliente</h2>
+                        <p style="margin: 6px 0 0; color: #64748b;">
+                            Ingresa nombres, apellidos, DNI, teléfono y correo.
+                        </p>
+                    </div>
+
+                    <a th:href="@{/personas}" class="btn btn-secondary">
+                        ⬅ Volver
+                    </a>
+                </div>
+
+                <form th:action="@{/personas/guardar}"
+                      th:object="${persona}"
+                      method="post">
+
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="nombre">Nombre</label>
+                            <input type="text"
+                                   id="nombre"
+                                   th:field="*{nombre}"
+                                   placeholder="Ejemplo: Juan"
+                                   required>
+
+                            <div th:if="${#fields.hasErrors('nombre')}"
+                                 class="alert alert-danger"
+                                 th:errors="*{nombre}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="apellido">Apellido</label>
+                            <input type="text"
+                                   id="apellido"
+                                   th:field="*{apellido}"
+                                   placeholder="Ejemplo: Pérez">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dni">DNI</label>
+                            <input type="text"
+                                   id="dni"
+                                   th:field="*{dni}"
+                                   placeholder="Ejemplo: 12345678"
+                                   maxlength="20">
+
+                            <div th:if="${#fields.hasErrors('dni')}"
+                                 class="alert alert-danger"
+                                 th:errors="*{dni}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="text"
+                                   id="telefono"
+                                   th:field="*{telefono}"
+                                   placeholder="Ejemplo: 987654321"
+                                   maxlength="20">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="correo">Correo electrónico</label>
+                            <input type="email"
+                                   id="correo"
+                                   th:field="*{correo}"
+                                   placeholder="ejemplo@correo.com">
+
+                            <div th:if="${#fields.hasErrors('correo')}"
+                                 class="alert alert-danger"
+                                 th:errors="*{correo}">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="btn btn-success">
+                            💾 Guardar cliente
+                        </button>
+
+                        <a th:href="@{/personas}" class="btn btn-secondary">
+                            Cancelar
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

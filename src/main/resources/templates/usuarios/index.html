@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<div class="app">
+
+    <div th:replace="~{layout/fragments :: sidebar('usuarios')}"></div>
+
+    <main class="main">
+
+        <div th:replace="~{layout/fragments :: topbar('Usuarios')}"></div>
+
+        <section class="content">
+
+            <div class="hero">
+                <h2>Gestión de usuarios</h2>
+                <p>El administrador puede crear usuarios administradores o vendedores.</p>
+            </div>
+
+            <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+            <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Listado de usuarios</h2>
+                        <p style="margin: 6px 0 0; color: #64748b;">
+                            Administra el acceso al sistema.
+                        </p>
+                    </div>
+
+                    <a th:href="@{/usuarios/nuevo}" class="btn btn-primary">
+                        ➕ Nuevo usuario
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Usuario</th>
+                            <th>Rol</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        <tr th:if="${usuarios == null || #lists.isEmpty(usuarios)}">
+                            <td colspan="5" style="text-align: center; padding: 28px;">
+                                No hay usuarios registrados.
+                            </td>
+                        </tr>
+
+                        <tr th:each="usuario : ${usuarios}">
+                            <td th:text="${usuario.id}">1</td>
+
+                            <td>
+                                <strong th:text="${usuario.username}">admin</strong>
+                            </td>
+
+                            <td>
+                                <span class="badge badge-success" th:if="${usuario.rol == 'ADMIN'}">
+                                    ADMIN
+                                </span>
+
+                                <span class="badge badge-danger" th:if="${usuario.rol == 'VENDEDOR'}">
+                                    VENDEDOR
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="badge badge-success" th:if="${usuario.activo}">
+                                    Activo
+                                </span>
+
+                                <span class="badge badge-danger" th:if="${!usuario.activo}">
+                                    Inactivo
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="actions" style="margin-top: 0;">
+                                    <a th:href="@{/usuarios/editar/{id}(id=${usuario.id})}"
+                                       class="btn btn-warning">
+                                        ✏️ Editar
+                                    </a>
+
+                                    <a th:href="@{/usuarios/eliminar/{id}(id=${usuario.id})}"
+                                       class="btn btn-danger"
+                                       onclick="return confirm('¿Seguro que deseas eliminar este usuario?');">
+                                        🗑️ Eliminar
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

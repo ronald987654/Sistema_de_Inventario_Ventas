@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva venta</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<div class="app">
+
+    <div th:replace="~{layout/fragments :: sidebar('ventas')}"></div>
+
+    <main class="main">
+        <div th:replace="~{layout/fragments :: topbar('Nueva venta')}"></div>
+
+        <section class="content">
+
+            <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Registrar venta</h2>
+                    <a th:href="@{/ventas}" class="btn btn-secondary">Volver</a>
+                </div>
+
+                <form th:action="@{/ventas/guardar}" th:object="${ventaForm}" method="post">
+
+                    <div class="form-group">
+                        <label>Cliente</label>
+                        <select th:field="*{personaId}" required>
+                            <option value="">Seleccione un cliente</option>
+                            <option th:each="persona : ${personas}"
+                                    th:value="${persona.id}"
+                                    th:text="${persona.nombreCompleto}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <h3>Productos de la venta</h3>
+
+                    <div class="table-responsive">
+                        <table class="table" id="tablaDetalles">
+                            <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Cantidad</th>
+                                <th>Subtotal</th>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+                            <tr th:each="detalle, iter : *{detalles}">
+                                <td>
+                                    <select class="producto-select"
+                                            th:field="*{detalles[__${iter.index}__].productoId}">
+                                        <option value="">Seleccione</option>
+                                        <option th:each="producto : ${productos}"
+                                                th:value="${producto.id}"
+                                                th:text="${producto.nombre}"
+                                                th:data-precio="${producto.precio}"
+                                                th:data-stock="${producto.stock}">
+                                        </option>
+                                    </select>
+                                </td>
+
+                                <td>
+                                    <input type="text" class="precio-input" readonly value="0.00">
+                                </td>
+
+                                <td>
+                                    <input type="text" class="stock-input" readonly value="0">
+                                </td>
+
+                                <td>
+                                    <input type="number"
+                                           min="1"
+                                           class="cantidad-input"
+                                           th:field="*{detalles[__${iter.index}__].cantidad}">
+                                </td>
+
+                                <td>
+                                    <input type="text" class="subtotal-input" readonly value="0.00">
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="total-card" style="margin-left: 0;">
+                        <div class="number">
+                            S/ <span id="totalGeneral">0.00</span>
+                        </div>
+                        <div class="label">Total de la venta</div>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="btn btn-success">💾 Guardar venta</button>
+                        <a th:href="@{/ventas}" class="btn btn-secondary">Cancelar</a>
+                    </div>
+
+                </form>
+            </div>
+
+        </section>
+    </main>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const filas = document.querySelectorAll("#tablaDetalles tbody tr");
+        const totalGeneral = document.getElementById("totalGeneral");
+
+        function calcular() {
+            let total = 0;
+
+            filas.forEach(fila => {
+                const productoSelect = fila.querySelector(".producto-select");
+                const opcion = productoSelect.options[productoSelect.selectedIndex];
+
+                const precio = parseFloat(opcion?.dataset?.precio || "0");
+                const stock = parseInt(opcion?.dataset?.stock || "0");
+
+                const precioInput = fila.querySelector(".precio-input");
+                const stockInput = fila.querySelector(".stock-input");
+                const cantidadInput = fila.querySelector(".cantidad-input");
+                const subtotalInput = fila.querySelector(".subtotal-input");
+
+                let cantidad = parseInt(cantidadInput.value || "0");
+
+                if (cantidad > stock && stock > 0) {
+                    cantidad = stock;
+                    cantidadInput.value = stock;
+                }
+
+                const subtotal = precio * cantidad;
+
+                precioInput.value = precio.toFixed(2);
+                stockInput.value = stock;
+                subtotalInput.value = subtotal.toFixed(2);
+
+                total += subtotal;
+            });
+
+            totalGeneral.textContent = total.toFixed(2);
+        }
+
+        filas.forEach(fila => {
+            fila.querySelector(".producto-select").addEventListener("change", calcular);
+            fila.querySelector(".cantidad-input").addEventListener("input", calcular);
+        });
+
+        calcular();
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Clientes</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<div class="app">
+
+    <div th:replace="~{layout/fragments :: sidebar('personas')}"></div>
+
+    <main class="main">
+
+        <div th:replace="~{layout/fragments :: topbar('Clientes')}"></div>
+
+        <section class="content">
+
+            <div class="hero">
+                <h2>Gestión de clientes</h2>
+                <p>Registra, edita y consulta la información de tus clientes.</p>
+            </div>
+
+            <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+            <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Listado de clientes</h2>
+                        <p style="margin: 6px 0 0; color: #64748b;">
+                            Administra los datos personales y de contacto.
+                        </p>
+                    </div>
+
+                    <a th:href="@{/personas/nueva}" class="btn btn-primary">
+                        ➕ Nuevo cliente
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Cliente</th>
+                            <th>DNI</th>
+                            <th>Teléfono</th>
+                            <th>Correo</th>
+                            <th>Acciones</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr th:if="${personas == null || #lists.isEmpty(personas)}">
+                            <td colspan="6" style="text-align: center; padding: 28px;">
+                                No hay clientes registrados.
+                            </td>
+                        </tr>
+
+                        <tr th:each="persona : ${personas}">
+                            <td th:text="${persona.id}">1</td>
+
+                            <td>
+                                <strong th:text="${persona.nombreCompleto}">Nombre completo</strong>
+                            </td>
+
+                            <td th:text="${persona.dni != null && persona.dni != '' ? persona.dni : 'Sin DNI'}">
+                                DNI
+                            </td>
+
+                            <td th:text="${persona.telefono != null && persona.telefono != '' ? persona.telefono : 'Sin teléfono'}">
+                                Teléfono
+                            </td>
+
+                            <td th:text="${persona.correo != null && persona.correo != '' ? persona.correo : 'Sin correo'}">
+                                correo@ejemplo.com
+                            </td>
+
+                            <td>
+                                <div class="actions" style="margin-top: 0;">
+                                    <a th:href="@{/personas/ver/{id}(id=${persona.id})}"
+                                       class="btn btn-secondary">
+                                        👁️ Ver
+                                    </a>
+
+                                    <a th:href="@{/personas/editar/{id}(id=${persona.id})}"
+                                       class="btn btn-warning">
+                                        ✏️ Editar
+                                    </a>
+
+                                    <a th:href="@{/personas/eliminar/{id}(id=${persona.id})}"
+                                       class="btn btn-danger"
+                                       onclick="return confirm('¿Seguro que deseas eliminar este cliente?');">
+                                        🗑️ Eliminar
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

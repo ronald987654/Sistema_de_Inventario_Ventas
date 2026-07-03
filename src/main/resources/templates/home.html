@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<div class="app">
+
+    <div th:replace="~{layout/fragments :: sidebar('inicio')}"></div>
+
+    <main class="main">
+        <div th:replace="~{layout/fragments :: topbar('Panel principal')}"></div>
+
+        <section class="content">
+
+            <div class="hero">
+                <h2>Sistema de Inventario y Ventas</h2>
+                <p>Administra clientes, productos, categorías, ventas y reportes desde un solo lugar.</p>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <a th:href="@{/categorias}" class="card-stat">
+                    <div class="icon">🗂️</div>
+                    <div class="number" th:text="${cantidadCategorias != null ? cantidadCategorias : 0}">0</div>
+                    <div class="label">Categorías</div>
+                </a>
+
+                <a th:href="@{/personas}" class="card-stat">
+                    <div class="icon">👥</div>
+                    <div class="number" th:text="${cantidadPersonas != null ? cantidadPersonas : 0}">0</div>
+                    <div class="label">Clientes</div>
+                </a>
+
+                <a th:href="@{/productos}" class="card-stat">
+                    <div class="icon">📦</div>
+                    <div class="number" th:text="${cantidadProductos != null ? cantidadProductos : 0}">0</div>
+                    <div class="label">Productos</div>
+                </a>
+
+                <a th:href="@{/ventas}" class="card-stat">
+                    <div class="icon">🛒</div>
+                    <div class="number" th:text="${cantidadVentas != null ? cantidadVentas : 0}">0</div>
+                    <div class="label">Ventas</div>
+                </a>
+
+            </div>
+
+            <div class="total-card">
+                <div class="number">
+                    S/ <span th:text="${totalVendido != null ? totalVendido : '0.00'}">0.00</span>
+                </div>
+                <div class="label">Total vendido</div>
+            </div>
+
+        </section>
+    </main>
+
+</div>
+
+</body>
+</html>

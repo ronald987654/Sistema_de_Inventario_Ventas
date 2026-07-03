@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Sistema de Inventario</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<aside class="sidebar" th:fragment="sidebar(active)">
+    <div class="sidebar-brand">
+        🏪
+        <div>
+            Info Ventas
+            <span>Sistema de Inventario</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-menu">
+        <a th:href="@{/home}" th:classappend="${active == 'inicio'} ? 'active'">
+            🏠 <span>Inicio</span>
+        </a>
+
+        <a th:if="${esAdmin}"
+           th:href="@{/categorias}"
+           th:classappend="${active == 'categorias'} ? 'active'">
+            🗂️ <span>Categorías</span>
+        </a>
+
+        <a th:if="${esAdmin}"
+           th:href="@{/productos}"
+           th:classappend="${active == 'productos'} ? 'active'">
+            📦 <span>Productos</span>
+        </a>
+
+        <a th:href="@{/personas}"
+           th:classappend="${active == 'personas'} ? 'active'">
+            👥 <span>Clientes</span>
+        </a>
+
+        <a th:href="@{/ventas}"
+           th:classappend="${active == 'ventas'} ? 'active'">
+            🛒 <span>Ventas</span>
+        </a>
+
+        <a th:if="${esAdmin}"
+           th:href="@{/reportes}"
+           th:classappend="${active == 'reportes'} ? 'active'">
+            📊 <span>Reportes</span>
+        </a>
+
+        <a th:if="${esAdmin}"
+           th:href="@{/usuarios}"
+           th:classappend="${active == 'usuarios'} ? 'active'">
+            🔐 <span>Usuarios</span>
+        </a>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">
+                🚪 <span>Cerrar sesión</span>
+            </button>
+        </form>
+    </nav>
+</aside>
+
+<header class="topbar" th:fragment="topbar(titulo)">
+    <h1 th:text="${titulo}">Panel</h1>
+
+    <div class="usuario">
+        <span th:text="${usuarioActual != null ? usuarioActual : 'Administrador'}">Administrador</span>
+    </div>
+</header>
+
+<nav class="topbar" th:fragment="navbar">
+    <h1>Sistema de Inventario y Ventas</h1>
+</nav>
+
+</body>
+</html>

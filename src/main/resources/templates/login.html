@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar sesión</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body class="login-body">
+
+<div class="login-page">
+
+    <div class="login-left">
+        <div class="login-brand">
+            <div class="login-logo">🏪</div>
+            <h1>Inventario y Ventas</h1>
+            <p>Administra productos, clientes, ventas y reportes desde un solo lugar.</p>
+        </div>
+
+        <div class="login-info">
+            <div>
+                <strong>📦 Inventario</strong>
+                <span>Controla productos y stock.</span>
+            </div>
+
+            <div>
+                <strong>🛒 Ventas</strong>
+                <span>Registra ventas y genera boletas.</span>
+            </div>
+
+            <div>
+                <strong>📊 Reportes</strong>
+                <span>Consulta ventas y productos con stock bajo.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-right">
+
+        <div class="login-card">
+
+            <div class="login-card-header">
+                <div class="login-icon">🔐</div>
+                <h2>Iniciar sesión</h2>
+                <p>Ingrese sus datos para continuar.</p>
+            </div>
+
+            <div th:if="${param.error}" class="alert alert-danger">
+                Usuario o clave incorrectos.
+            </div>
+
+            <div th:if="${param.logout}" class="alert alert-success">
+                Sesión cerrada correctamente.
+            </div>
+
+            <form th:action="@{/login}" method="post" class="login-form">
+
+                <input type="hidden"
+                       th:if="${_csrf != null}"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}">
+
+                <div class="form-group">
+                    <label for="username">Usuario</label>
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           placeholder="Ingrese su usuario"
+                           autocomplete="username"
+                           required
+                           autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Clave</label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Ingrese su clave"
+                           autocomplete="current-password"
+                           required>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    Ingresar
+                </button>
+
+            </form>
+
+            <div class="login-footer">
+                <span>Sistema de Inventario y Ventas</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Categoría</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<div class="app">
+
+    <div th:replace="~{layout/fragments :: sidebar('categorias')}"></div>
+
+    <main class="main">
+
+        <div th:replace="~{layout/fragments :: topbar(${titulo})}"></div>
+
+        <section class="content">
+
+            <div class="hero">
+                <h2 th:text="${titulo}">Nueva categoría</h2>
+                <p>Completa los datos de la categoría para organizar mejor tus productos.</p>
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Datos de la categoría</h2>
+                        <p style="margin: 6px 0 0; color: #64748b;">
+                            Ingresa el nombre y una descripción opcional.
+                        </p>
+                    </div>
+
+                    <a th:href="@{/categorias}" class="btn btn-secondary">
+                        ⬅ Volver
+                    </a>
+                </div>
+
+                <form th:action="@{/categorias/guardar}"
+                      th:object="${categoria}"
+                      method="post">
+
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="nombre">Nombre de la categoría</label>
+                            <input type="text"
+                                   id="nombre"
+                                   th:field="*{nombre}"
+                                   placeholder="Ejemplo: Laptops, celulares, accesorios"
+                                   required>
+
+                            <div th:if="${#fields.hasErrors('nombre')}"
+                                 class="alert alert-danger"
+                                 th:errors="*{nombre}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descripcion">Descripción</label>
+                            <textarea id="descripcion"
+                                      th:field="*{descripcion}"
+                                      rows="4"
+                                      placeholder="Escribe una breve descripción de la categoría"></textarea>
+
+                            <div th:if="${#fields.hasErrors('descripcion')}"
+                                 class="alert alert-danger"
+                                 th:errors="*{descripcion}">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="btn btn-success">
+                            💾 Guardar categoría
+                        </button>
+
+                        <a th:href="@{/categorias}" class="btn btn-secondary">
+                            Cancelar
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
